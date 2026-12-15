@@ -353,6 +353,35 @@ html{scroll-behavior:smooth}
 .social a{display:inline-flex;align-items:center;justify-content:center;width:44px;height:44px;color:var(--candle);border:1px solid rgba(228,178,100,.3);border-radius:50%;transition:color .2s,border-color .2s}
 .social a:hover{color:var(--white);border-color:var(--candle)}
 .social svg{width:20px;height:20px}
+
+/* DJ con foto de fondo */
+#dj{overflow:hidden;isolation:isolate}
+#dj .djbg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center 20%;z-index:-2;opacity:0;transition:opacity .6s}
+#dj.hasphoto .djbg{opacity:1}
+#dj .djov{display:none;position:absolute;inset:0;z-index:-1;pointer-events:none;background:linear-gradient(180deg,rgba(9,8,10,.12) 0%,rgba(9,8,10,.28) 40%,rgba(9,8,10,.82) 70%,#09080a 96%)}
+#dj.hasphoto .djov{display:block}
+#dj.hasphoto{min-height:clamp(380px,110vw,520px);justify-content:flex-end}
+#dj.hasphoto .djn,#dj.hasphoto .djq{text-shadow:0 2px 14px rgba(0,0,0,.85)}
+/* descuento destacado */
+.deal{position:relative;display:flex;flex-direction:column;align-items:center;gap:4px;width:calc(100% - 12px);max-width:420px;box-sizing:border-box;padding:22px 16px;
+  border:1px solid #e8b56a;background:radial-gradient(ellipse 70% 90% at 50% 0%,rgba(228,178,100,.22),rgba(228,178,100,.04) 70%),#0d0a08;
+  box-shadow:0 0 0 4px rgba(9,8,10,1),0 0 0 5px rgba(232,181,106,.35),0 0 40px rgba(228,178,100,.18)}
+.deal .dk{font-family:var(--f-display);font-size:10px;letter-spacing:.32em;margin-right:-.32em;text-transform:uppercase;color:var(--candle)}
+.deal b{font-family:var(--f-num);font-weight:500;font-size:clamp(46px,14vw,64px);line-height:1;color:var(--white);letter-spacing:.02em}
+.deal .dt{font-family:var(--f-display);font-size:13px;letter-spacing:.2em;margin-right:-.2em;text-transform:uppercase;color:var(--pewter)}
+.deal .dh{margin-top:6px;font-family:var(--f-display);font-size:12px;letter-spacing:.22em;margin-right:-.22em;text-transform:uppercase;color:#09080a;background:#e8b56a;padding:6px 12px}
+.dealmini{margin:0;font-family:var(--f-display)!important;font-size:12px!important;letter-spacing:.18em;text-transform:uppercase;color:var(--pewter)!important;border:1px dashed rgba(232,181,106,.5);padding:10px 14px}
+.dealmini b{font-weight:400;color:var(--candle)}
+
+/* 30% OFF más chico */
+.deal{padding:12px 14px!important;gap:2px!important;max-width:300px!important;box-shadow:0 0 0 3px rgba(9,8,10,1),0 0 0 4px rgba(232,181,106,.3),0 0 24px rgba(228,178,100,.12)!important}
+.deal .dk{font-size:9px!important}
+.deal b{font-size:clamp(28px,8vw,36px)!important}
+.deal .dt{font-size:11px!important}
+.deal .dh{font-size:10px!important;padding:4px 10px!important;margin-top:4px!important}
+.menu .mhead em small{font-size:7px!important;letter-spacing:.04em!important}
+.deal{max-width:230px!important;padding:10px 12px!important}
+.deal .dt{font-size:10px!important;letter-spacing:.16em!important}
 </style>
 </head>
 <body>
@@ -410,15 +439,16 @@ html{scroll-behavior:smooth}
   <section class="sec" id="cuando">
     <span class="kicker">Cuándo y dónde</span>
     <div class="info">
-      <div><span class="k">Horario</span><b>Desde la 01:30</b><span class="v">Noche del 24 y noche del 31</span></div>
+      <div><span class="k">Horario</span><b>Desde la 01:30AM</b><span class="v">Noche del 24 y noche del 31</span></div>
       <div><span class="k">Lugar</span><b>Av. Pringles 407</b><span class="v">Charata, Chaco</span></div>
     </div>
+    <p class="dealmini"><b>30% OFF</b> en barra hasta las 03:00AM</p>
     <a class="btn" href="https://www.google.com/maps/search/?api=1&amp;query=Av.+Pringles+407%2C+Charata%2C+Chaco" target="_blank" rel="noopener">Cómo llegar</a>
   </section>
 
   <section class="sec" id="dj">
     <span class="kicker">Apertura oficial</span>
-    <div class="djph"><img src="/dj.jpg" alt="Tomy Cáceres, DJ" loading="lazy" onerror="this.parentNode.remove()"></div>
+    <img class="djbg" src="/dj.jpg" alt="" aria-hidden="true"><div class="djov"></div>
     <h2 class="djn">TOMY CÁCERES</h2>
     <span class="djs">DJ en vivo · 24.12</span>
     <p class="djq">Una noche merece un gran invitado.</p>
@@ -474,9 +504,10 @@ html{scroll-behavior:smooth}
   <section class="sec" id="carta">
     <span class="kicker">Carta</span>
     <h2>Se pide por botella</h2>
+    <div class="deal" role="note"><span class="dk">Happy hour</span><b>30% OFF</b><span class="dt">en toda la barra</span><span class="dh">hasta las 03:00AM</span></div>
     <div class="menu">
       <!-- PRECIOS: completar solo data-p con el precio boliche (ej: data-p="45000"). El precio bar (-30%) se calcula solo. -->
-      <div class="mhead"><span></span><em>Bar<small>hasta 3 AM</small></em><em>Boliche<small>desde 3 AM</small></em></div>
+      <div class="mhead"><span></span><em>Bar<small>hasta 03:00AM</small></em><em>Boliche<small>desde 03:00AM</small></em></div>
       <h3>Champagne y espumantes</h3>
       <div class="row" data-p="">Moët &amp; Chandon Impérial<em class="pb">—</em><em class="pn">—</em></div><div class="row" data-p="">Moët &amp; Chandon Ice Impérial<em class="pb">—</em><em class="pn">—</em></div><div class="row" data-p="">Veuve Clicquot<em class="pb">—</em><em class="pn">—</em></div><div class="row" data-p="">Chandon<em class="pb">—</em><em class="pn">—</em></div><div class="row" data-p="">Chandon 1,5 L<em class="pb">—</em><em class="pn">—</em></div><div class="row" data-p="">Baron B<em class="pb">—</em><em class="pn">—</em></div>
       <h3>Vodka</h3>
@@ -490,8 +521,7 @@ html{scroll-behavior:smooth}
       <h3>Sin alcohol</h3>
       <div class="row" data-p="">Coca-Cola<em class="pb">—</em><em class="pn">—</em></div><div class="row" data-p="">Sprite<em class="pb">—</em><em class="pn">—</em></div><div class="row" data-p="">Agua<em class="pb">—</em><em class="pn">—</em></div>
     </div>
-    <p class="promo"><b>30% menos</b> hasta las 3 AM.</p>
-    <span class="note" id="pnote">Precios próximamente</span>
+        <span class="note" id="pnote">Precios próximamente</span>
   </section>
 
   <section class="sec" id="nosotros">
@@ -504,7 +534,7 @@ html{scroll-behavior:smooth}
     <span class="w">ELITES</span><span class="ln"></span>
     <p class="motto">No es solo estar. <b>Es ser parte.</b></p>
     <div class="social">
-      <a href="https://instagram.com/by.elites" target="_blank" rel="noopener" aria-label="Instagram de ELITES"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5" fill="none" stroke="currentColor" stroke-width="1.6"/><circle cx="12" cy="12" r="4.2" fill="none" stroke="currentColor" stroke-width="1.6"/><circle cx="17.4" cy="6.6" r="1.1" fill="currentColor"/></svg></a>
+      <a href="https://www.instagram.com/by.elites/" target="_blank" rel="noopener" aria-label="Instagram de ELITES"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5" fill="none" stroke="currentColor" stroke-width="1.6"/><circle cx="12" cy="12" r="4.2" fill="none" stroke="currentColor" stroke-width="1.6"/><circle cx="17.4" cy="6.6" r="1.1" fill="currentColor"/></svg></a>
       <a href="https://wa.me/5493731660518" target="_blank" rel="noopener" aria-label="WhatsApp de ELITES"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3a9 9 0 0 0-7.8 13.5L3 21l4.6-1.2A9 9 0 1 0 12 3z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/><path d="M9.2 7.8c-.3 0-.7.1-.9.5-.3.4-.8 1.1-.6 2.2.3 1.4 1.4 3 2.9 4.2 1.5 1.1 3 1.6 4 1.4.8-.2 1.3-.8 1.4-1.3.1-.4 0-.6-.3-.8l-1.6-.8c-.3-.1-.5 0-.7.2l-.6.8c-.1.2-.3.2-.5.1-.9-.4-2.2-1.5-2.7-2.6-.1-.2 0-.3.1-.5l.5-.6c.1-.2.2-.4.1-.6l-.7-1.7c-.1-.3-.3-.5-.6-.5z" fill="currentColor"/></svg></a>
     </div>
   </footer>
@@ -550,6 +580,10 @@ html{scroll-behavior:smooth}
     });
     var n=document.getElementById('pnote'); if(n&&any)n.hidden=true;
   })();
+
+  // foto del DJ: se activa cuando carga (sin atributos inline)
+  (function(){var im=document.querySelector('#dj .djbg');if(!im)return;var ok=function(){var sec=im.closest('.sec');if(sec)sec.classList.add('hasphoto')};
+    if(im.complete&&im.naturalWidth)ok();else{im.addEventListener('load',ok);im.addEventListener('error',function(){im.remove()})}})();
   tick();setInterval(tick,1000);
 
   try{var n=document.createElement('canvas');n.width=n.height=160;var nx=n.getContext('2d'),im=nx.createImageData(160,160);
